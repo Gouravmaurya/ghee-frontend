@@ -1,0 +1,132 @@
+/*
+  /v16 and /v17: one skeleton (a bright shop homepage), two voices. Each theme
+  sets the storefront's colour roles and its two type roles, so the shared
+  header, cart drawer, footer and pincode check follow along.
+
+  Measured: market    ink/paper 15+, muted/paper 7.0, muted/tiles 5.8+, on-scene/scene 13.5, on-act/act 7.3
+            bandhani  white/pink 7.6, pink/butter 5.5, ink/butter 13.1, muted/white 8.4
+*/
+[data-theme='market'] {
+  --scene: #4a1420;
+  --scene-2: #360d16;
+  --on-scene: #f7f3ee;
+  --on-scene-muted: #d9bdb4;
+  --glow: #f0b458;
+  --paper: #f7f3ee;
+  --paper-2: #ffffff;
+  --ink: #32101a;
+  --ink-muted: #6a4a4c;
+  --quiet: #f0e6dc;
+  --act: #e3972b;
+  --on-act: #2b1216;
+  --field: #f0e6dc;
+  --on-field: #32101a;
+  --gold-text: #86480a;
+  --ring: #4a1420;
+  --font-display: var(--font-source-serif), Georgia, serif;
+  --font-hindi: var(--font-tiro), serif;
+  font-family: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+}
+[data-theme='market'] :is(h1, h2, h3, .font-display) { font-weight: 600; letter-spacing: -0.018em; }
+
+[data-theme='bandhani'] {
+  --scene: #a3154f;
+  --scene-2: #2a0d1c;
+  --on-scene: #ffffff;
+  --on-scene-muted: #ffe0ec;
+  --glow: #ffd966;
+  --paper: #ffffff;
+  --paper-2: #fff6d8;
+  --ink: #2a0d1c;
+  --ink-muted: #6b4152;
+  --quiet: #ffedb0;
+  --act: #ffd966;
+  --on-act: #2a0d1c;
+  --field: #ffd966;
+  --on-field: #2a0d1c;
+  --gold-text: #a3154f;
+  --ring: #a3154f;
+  --font-display: var(--font-anek), var(--font-anek-hindi), ui-sans-serif, sans-serif;
+  --font-hindi: var(--font-anek-hindi), sans-serif;
+  font-family: var(--font-anek), var(--font-anek-hindi), ui-sans-serif, system-ui, sans-serif;
+}
+[data-theme='bandhani'] :is(h1, h2, h3, .font-display) { font-weight: 800; font-stretch: 112%; letter-spacing: -0.025em; }
+[data-theme='bandhani'] [lang='hi'] { letter-spacing: normal; }
+.hindi { font-family: var(--font-hindi); }
+
+/* The drawer's veil takes the page's own dark, not the house green. */
+[data-theme='market'] .cart-drawer::backdrop { background: rgb(54 13 22 / 0.55); }
+[data-theme='bandhani'] .cart-drawer::backdrop { background: rgb(42 13 28 / 0.55); }
+
+/* A cutout jar stands on the ground it is drawn on: one soft contact shadow. */
+.jar-cut { position: relative; display: block; }
+.jar-cut::before {
+  content: '';
+  position: absolute;
+  inset: auto -7% -2.5%;
+  height: 9%;
+  background: radial-gradient(closest-side, rgb(43 14 20 / 0.5), rgb(43 14 20 / 0.16) 60%, transparent);
+}
+.jar-cut > img { position: relative; height: 100%; width: auto; max-width: none; }
+
+/* The sale tag: hung from the top edge, swings once as it drops, then still. */
+.hang-tag { transform-origin: 50% 0; animation: hang 1.3s cubic-bezier(0.3, 0.6, 0.3, 1) 0.5s both; }
+@keyframes hang {
+  0% { transform: translateY(-105%) rotate(0); }
+  38% { transform: translateY(0) rotate(5deg); }
+  58% { transform: rotate(-3deg); }
+  78% { transform: rotate(1.4deg); }
+  100% { transform: none; }
+}
+
+/* A picture replacing another fades in over it; its words follow a beat later. */
+.swap-in { animation: swap-in 0.5s ease-out both; }
+.swap-text { animation: swap-text 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) 0.08s both; }
+@keyframes swap-in { from { opacity: 0; scale: 1.04; } to { opacity: 1; scale: 1; } }
+@keyframes swap-text { from { opacity: 0; transform: translateX(0.75rem); } to { opacity: 1; transform: none; } }
+.pop { animation: pop 0.28s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@keyframes pop { from { scale: 0.4; opacity: 0; } to { scale: 1; opacity: 1; } }
+
+/* v17 buttons press down like a shop-counter bell. */
+.press {
+  box-shadow: 0 0.3rem 0 var(--press, #6d0b33);
+  transition: transform 0.09s ease-out, box-shadow 0.09s ease-out;
+}
+.press:active:not(:disabled) { transform: translateY(0.3rem); box-shadow: 0 0 0 var(--press, #6d0b33); }
+
+/* Changing size lifts one jar out and sets the other down. */
+.jar-set { transform-origin: 50% 100%; animation: jar-set 0.42s cubic-bezier(0.2, 0.75, 0.25, 1) both; }
+@keyframes jar-set {
+  from { transform: translateY(-14%) rotate(-3deg); opacity: 0; }
+  55% { opacity: 1; }
+  75% { transform: translateY(0) scaleY(0.985); }
+  to { transform: none; }
+}
+
+/* Bandhani: rings of tied dots, in diamonds of four, as on the cloth. */
+.bandhani {
+  --dot: rgb(255 255 255 / 0.11);
+  background-image:
+    radial-gradient(circle, transparent 1.5px, var(--dot) 2px 3.5px, transparent 4px),
+    radial-gradient(circle, transparent 1.5px, var(--dot) 2px 3.5px, transparent 4px),
+    radial-gradient(circle, transparent 1.5px, var(--dot) 2px 3.5px, transparent 4px),
+    radial-gradient(circle, transparent 1.5px, var(--dot) 2px 3.5px, transparent 4px);
+  background-size: 64px 64px;
+  background-position: 0 -9px, 0 9px, -9px 0, 9px 0;
+}
+
+/* The shop awning: a scalloped lower edge in the section's own colour. */
+.awning { position: relative; z-index: 1; }
+.awning::after {
+  content: '';
+  position: absolute;
+  inset: calc(100% - 1px) 0 auto;
+  height: 1.25rem;
+  background: radial-gradient(circle at 50% 0, var(--awning) 1.2rem, transparent 1.25rem) 50% 0 / 2.4rem 100% repeat-x;
+}
+
+/* Making of: a plain stack of scenes, until the motion layer adds .is-wiping.
+   Then the scenes share one sticky screen and each wipes over the last. */
+.is-wiping { height: 420svh; }
+.is-wiping [data-wipe-stage] { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.is-wiping [data-wipe] { position: absolute; inset: 0; height: 100%; }
